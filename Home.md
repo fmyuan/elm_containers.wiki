@@ -35,11 +35,32 @@ OR, if under corporation domain (with known DOMAIN-NAME\YOUR-USER-ID, e.g. ORNL\
 net localgroup docker-uers "DOMAIN-NAME/YOUR-USER-ID" /ADD
 ```
 
+**(3) run docker-desktop**
+
+BY click *docker desktop* app, docker engine will run in your windows.
+
+
+BY click PowerShell (or WSL), enter Windows Command Line (as normal user). ```PS C:\Users\YOUR-USER-ID>```
+
+```
+PS C:\Users\YOUR-USER-ID>docker pull fmyuan2021/elmdockers2022:latest
+```
+
+After your successful docker pull image, it will show in your `docker desktop` app under `images`. 
+
+
+In your `docker desktop` app, create a volume under ```Volumes```, e.g. 'VolELM'.
+
+
+
+
 # II. (optional) docker build an image - for docker developer ONLY
 ```
 $ docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmyuan2021/elmdockers2022:latest
 
 ```
+
+
 
 # III. docker exec command - ELM docker runs
 
