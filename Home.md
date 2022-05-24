@@ -9,6 +9,8 @@ ELM docker for NGEE-Arctic Project
 **(1) Installation guide:**
 [Instructions for Windows](https://docs.docker.com/desktop/windows/install/#install-docker-desktop-on-windows)
 
+Windows Installer: [docker installer](https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe)
+
 *TIPS*: Must be an admin user to install it. 
 
 IF WSL activiated, maybe chose it when asked. IF don't know what WSL is, click PowerShell is enough (and when asked during installation, don't chose WSL).
