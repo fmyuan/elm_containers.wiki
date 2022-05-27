@@ -45,7 +45,7 @@ BY click *docker desktop* app, docker engine will run in your windows.
 BY click PowerShell (or WSL), enter Windows Command Line (as normal user). ```PS C:\Users\YOUR-USER-ID>```
 
 ```
-PS C:\Users\YOUR-USER-ID>docker pull fmyuan2021/elmdockers2022:latest
+docker pull fmyuan2021/elmdockers2022:latest
 ```
 
 After your successful docker pull image, it will show in your `docker desktop` app under `images`. 
@@ -58,7 +58,7 @@ In your `docker desktop` app, create a volume under ```Volumes```, e.g. 'VolELM'
 
 # II. (optional) docker build an image - for docker developer ONLY
 ```
-$ docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmyuan2021/elmdockers2022:latest
+docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmyuan2021/elmdockers2022:latest
 
 ```
 
@@ -70,18 +70,18 @@ $ docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmy
 
 ## METHOD A: Enter inside container, AND, run the example.
 ```
-$ docker run -t -i --hostname=docker --user=modeluser -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest
+docker run -t -i --hostname=docker --user=modeluser -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest
 
-modeluser$docker:/$cd scripts/
+cd scripts/
 
-modeluser$docker:/$bash OLMT_docker_example.sh
+bash OLMT_docker_example.sh
 
 ```
 
 ## METHOD B: Run the example without enter the container, AND, save the output in your explicitly-specified directory, `${PATH_TO_OUTPUT_IN_HOST}`, e.g. on Mac `$HOME/ngee_output`, OR, on Windows (by PowerShell) `C:/Users/$userid/ngee_output`
 
 ```
-$ docker run -t -i --hostname=docker --user=modeluser -v ${PATH_TO_OUTPUT_IN_HOST}:/output -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+docker run -t -i --hostname=docker --user=modeluser -v ${PATH_TO_OUTPUT_IN_HOST}:/output -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
 # docker jupyterbook for data inspecting and analysis
