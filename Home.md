@@ -103,15 +103,15 @@ docker pull fmyuan2021/elmdatatools2022:latest
 docker run -t -i -p 8888:8888 fmyuan2021/elmdockers2022:latest
 ```
 
-It will pop up message like following:
-`
+It will pop up message like following (**NOTE: the url link WILL BE different each time your run it**):
+```
     To access the server, open this file in a browser:
         file:///home/jovyan/.local/share/jupyter/runtime/jpserver-8-open.html
     Or copy and paste one of these URLs:
         http://ca6ee7d11373:8888/lab?token=ee42c116fc4ea42ca463ea2c96b17cdb13a03b533fa29a3b
      or http://127.0.0.1:8888/lab?token=ee42c116fc4ea42ca463ea2c96b17cdb13a03b533fa29a3b
 
-`
+```
 
 THEN, copy and paste one of 2 URLS in your internet browser, as shown in last 2 lines (DON'T copy 'or', just those starting with http://).
 
