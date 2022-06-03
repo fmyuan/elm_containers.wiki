@@ -19,19 +19,16 @@ For ornl users, please run installer by pre-generating a temporary ./ornl_admin 
 
 **(2) Add your-user-id into 'docker-users' group**
 
-Enter Command Line (PowerShell or WSL) as an Admin user like following,
+Enter Command Line (PowerShell) as an Admin user, so that you will have a terminal like following,```
+PS C:\windows\system32>```. Go to windows task menu, look for PowerShell, and right click it and chose run as administrator.
 
-```
-PS C:\windows\system32>
-```
-
-Enter command (with known YOUR-USER-ID): 
+Then, Enter a command, with ***YOUR-USER-ID*** exactly as your login user name into your local system, for an example, ```f9y``` : 
 
 ```
 net localgroup docker-users "YOUR-USER-ID" /ADD
 ```
 
-OR, if under corporation domain (with known DOMAIN-NAME\YOUR-USER-ID, e.g. ORNL\???)
+***OR***, if under corporation domain (with known DOMAIN-NAME\YOUR-USER-ID, e.g. ```ORNL\f9y```)
 
 ```
 net localgroup docker-uers "DOMAIN-NAME/YOUR-USER-ID" /ADD
@@ -39,24 +36,21 @@ net localgroup docker-uers "DOMAIN-NAME/YOUR-USER-ID" /ADD
 
 **(3) run docker-desktop**
 
-BY click *docker desktop* app, docker engine will run in your windows.
+BY clicking *docker desktop* app in your desktop or task menu, docker engine will run in your windows.
 
 
-BY click PowerShell (or WSL), enter Windows Command Line (as normal user). ```PS C:\Users\YOUR-USER-ID>```
+BY clicking PowerShell (or WSL), enter Windows Command Line (as normal user), as following:
 
 ```
 docker pull fmyuan2021/elmdockers2022:latest
 ```
 
-After your successful docker pull image, it will show in your `docker desktop` app under `images`. 
-
-
-In your `docker desktop` app, create a volume under ```Volumes```, e.g. 'VolELM'.
+After your successful docker pulling of image, it will show in your `docker desktop` app under `images`. 
 
 
 
 
-# II. (optional) docker build an image - for docker developer ONLY
+# II. (OPTIONAL) docker build an image - for docker developer ONLY
 ```
 docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmyuan2021/elmdockers2022:latest
 
@@ -78,11 +72,17 @@ bash OLMT_docker_example.sh
 
 ```
 
-## METHOD B: Run the example without enter the container, AND, save the output in your explicitly-specified directory, `${PATH_TO_OUTPUT_IN_HOST}`, e.g. on Mac `$HOME/ngee_output`, OR, on Windows (by PowerShell) `C:/Users/$userid/ngee_output`
+## METHOD B: Run the example without enter the container, AND, save the output in your explicitly-specified directory, `${PATH_TO_OUTPUT_IN_HOST}`, e.g. on Mac `$HOME/ngee_elm_outputs`, OR, on Windows (by PowerShell) `C:/Users/$userid/ngee_output`
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v ${PATH_TO_OUTPUT_IN_HOST}:/output -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+mkdir $HOME/ngee_elm_outputs
 ```
+
+```
+docker run -t -i --hostname=docker --user=modeluser -v ${HOME}/ngee_elm_outputs:/output -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+```
+
+After running done (during model running), you can brower data folders (using finder on Mac or explorer on Windows) in above-created directory.
 
 # docker jupyterbook for data inspecting and analysis
 
