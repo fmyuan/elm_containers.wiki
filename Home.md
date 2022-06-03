@@ -100,7 +100,7 @@ docker pull fmyuan2021/elmdatatools2022:latest
 ## run `elmdatatools` docker, as following:
 
 ```
-docker run -t -i -p 8888:8888 fmyuan2021/elmdockers2022:latest
+docker run -t -i -p 8888:8888 fmyuan2021/elmdatatools2022:latest
 ```
 
 It will pop up message like following (**NOTE: the url link WILL BE different each time your run it**):
