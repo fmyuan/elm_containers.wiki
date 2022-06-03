@@ -79,10 +79,47 @@ mkdir $HOME/ngee_elm_outputs
 ```
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v ${HOME}/ngee_elm_outputs:/output -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+docker run -t -i --hostname=docker --user=modeluser -v ${HOME}/ngee_elm_outputs:/output fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
 After running done (during model running), you can brower data folders (using finder on Mac or explorer on Windows) in above-created directory.
 
-# docker jupyterbook for data inspecting and analysis
 
+
+
+
+
+
+# IV. docker jupyterbook for ELM data inspecting and analysis
+
+## pull `elmdatatools` docker image, as following:
+```
+docker pull fmyuan2021/elmdatatools2022:latest
+```
+
+## run `elmdatatools` docker, as following:
+
+```
+docker run -t -i -p 8888:8888 fmyuan2021/elmdockers2022:latest
+```
+
+It will pop up message like following:
+`
+    To access the server, open this file in a browser:
+        file:///home/jovyan/.local/share/jupyter/runtime/jpserver-8-open.html
+    Or copy and paste one of these URLs:
+        http://ca6ee7d11373:8888/lab?token=ee42c116fc4ea42ca463ea2c96b17cdb13a03b533fa29a3b
+     or http://127.0.0.1:8888/lab?token=ee42c116fc4ea42ca463ea2c96b17cdb13a03b533fa29a3b
+
+`
+
+THEN, copy and paste one of 2 URLS in your internet browser, as shown in last 2 lines (DON'T copy 'or', just those starting with http://).
+
+## ELM data inspecting (monitoring) during model running
+
+(in progress ...)
+
+
+## ELM data analysis after running
+
+(in progress ...)
