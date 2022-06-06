@@ -60,29 +60,46 @@ docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmyua
 
 # III. docker exec command - ELM docker runs
 
-**NOTE:** prior to following steps, make a docker volume in your app, namely `VolELM` which will hold your data (?? to check)
+## **STEP 1:** prior to following steps, make ```docker volumes``` in your Docker Desktop App.
 
-## METHOD A: Enter inside container, AND, run the example.
-```
-docker run -t -i --hostname=docker --user=modeluser -v VolELM:/etc/VolELM fmyuan2021/elmdockers2022:latest
+Namely 2 docker volumes which will hold your I/O data, e.g. ```VolELM_inputs```, ```VolELM_runs```, by clicking Left pannel 'Volumes' and then upper-right 'Create(+)' button. It shall be like the following:
 
-cd scripts/
+![Screen Shot 2022-06-06 at 2 49 52 PM](https://user-images.githubusercontent.com/1952960/172227262-daa19d14-9502-44a5-9ecd-209ffe83f003.png)
 
-bash OLMT_docker_example.sh
 
-```
+## **STEP 2:** Run docker with input data downloading script.
 
-## METHOD B: Run the example without enter the container, AND, save the output in your explicitly-specified directory, `${PATH_TO_OUTPUT_IN_HOST}`, e.g. on Mac `$HOME/ngee_elm_outputs`, OR, on Windows (by PowerShell) `C:/Users/$userid/ngee_output`
+**NOTE:** It's only needed to download inputs ***ONCE*** into Docker Volumes. 
+
 
 ```
-mkdir $HOME/ngee_elm_outputs
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_input:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
 ```
 
+While downloading is running, you can brower data folder 'VolELM_inputs', in your Docker App.
+
+![image](https://user-images.githubusercontent.com/1952960/172232510-6dc76cf5-4fa6-42a3-b342-34862734c16c.png)
+
+
+
+
+## **STEP 3:** Run the example without enter the container, while saving data into Volumes.
+
+
 ```
-docker run -t -i --hostname=docker --user=modeluser -v ${HOME}/ngee_elm_outputs:/output fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_input:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
-After running done (during model running), you can brower data folders (using finder on Mac or explorer on Windows) in above-created directory.
+While model is running, you can brower data folders, in your Docker App.
+
+![image](https://user-images.githubusercontent.com/1952960/172229967-46c2ba9a-83b7-441f-bab6-16da778bb972.png)
+
+ 
+
+
+## **STEP 3.** Save the output in your explicitly-specified directory in your computer.
+
+![image](https://user-images.githubusercontent.com/1952960/172233078-ff950fdd-feb8-4abb-aba2-2cfdf32ea926.png)
 
 
 
