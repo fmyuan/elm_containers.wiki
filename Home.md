@@ -50,9 +50,9 @@ After your successful docker pulling of image, it will show in your `docker desk
 
 
 
-# II. (OPTIONAL) docker build an image - for docker developer ONLY
+# II. docker build an image - FOR docker developer ONLY
 ```
-docker build ~/mygithub/simulation_containers/docker/elm/release-v2.0.0 -t fmyuan2021/elmdockers2022:latest
+docker build ~/mygithub/simulation_containers/docker/elm/elm_v2-for-ngee -t fmyuan2021/elmdockers2022:latest
 
 ```
 
@@ -73,7 +73,7 @@ Namely 2 docker volumes which will hold your I/O data, e.g. ```VolELM_inputs```,
 
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v VolELM_input:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
 ```
 
 While downloading is running, you can brower data folder 'VolELM_inputs', in your Docker App.
@@ -87,7 +87,7 @@ While downloading is running, you can brower data folder 'VolELM_inputs', in you
 
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v VolELM_input:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
 While model is running, you can brower data folders, in your Docker App.
