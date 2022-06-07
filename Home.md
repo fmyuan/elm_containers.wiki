@@ -50,9 +50,12 @@ After your successful docker pulling of image, it will show in your `docker desk
 
 
 
-# II. docker build an image - FOR docker developer ONLY
+# II. docker image pull from docker hub - ELM docker
+
+The docker image is called ```fasstsimulation/elm-builds```, with tag ```elm_v2-for-ngee```. So the full name is ```fasstsimulation/elm-builds:elm_v2-for-ngee```, which will be used as an example in this wiki.
+
 ```
-docker build ~/mygithub/simulation_containers/docker/elm/elm_v2-for-ngee -t fmyuan2021/elmdockers2022:latest
+docker pull fasstsimulation/elm-builds:elm_v2-for-ngee
 
 ```
 
@@ -69,11 +72,11 @@ Namely 2 docker volumes which will hold your I/O data, e.g. ```VolELM_inputs```,
 
 ## **STEP 2:** Run docker with input data downloading script.
 
-**NOTE:** It's only needed to download inputs ***ONCE*** into Docker Volumes. 
+**NOTE:** It's only needed to download inputs into Docker Volumes ***ONCE***. Unless you purposely delete VolELM_inputs from Docker, it will be there.
 
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ fasstsimulation/elm-builds:elm_v2-for-ngee /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
 ```
 
 While downloading is running, you can brower data folder 'VolELM_inputs', in your Docker App.
@@ -87,7 +90,7 @@ While downloading is running, you can brower data folder 'VolELM_inputs', in you
 
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ fmyuan2021/elmdockers2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ fasstsimulation/elm-builds:elm_v2-for-ngee /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
 While model is running, you can brower data folders, in your Docker App.
