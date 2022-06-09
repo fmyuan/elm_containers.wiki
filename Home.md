@@ -3,6 +3,11 @@ ELM docker for NGEE-Arctic Project
 # I. Install docker app
 
 ## on Mac OS
+**Installation guide:**
+Please see [Instructions for Mac](https://docs.docker.com/desktop/mac/install/).
+
+NOTE: when downloading, there are TWO versions for Mac, either with Intel Chip or Mac Chip (mostly newer machine)
+
 
 ## on Windows OS
 
