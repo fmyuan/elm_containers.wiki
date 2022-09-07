@@ -115,23 +115,21 @@ While model is running, you can brower data folders, in your Docker App.
 
 
 
-# IV. 
-
-# HOW TO run Docker/container of Jupyter NoteBook for Visualizing ELM Output - AK-K64G example
+# IV. run Docker/container of Jupyter NoteBook for Visualizing ELM Output - AK-K64G example
 
 ***NOTE:*** 
        
 (1) assuming you've already installed Docker and its Desktop App.
 
-(2) assuming you've already run ELM docker for ngee site, 'kougarok', with SITE-CODE of 'AK-K64G'. Such as following instructions in 
-[AK K64G Demo Quick Start Guide](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide#ngee-arctic-ak-k64g-simulation-example)
+(2) assuming you've already run ELM docker for ngee site, 'kougarok', with SITE-CODE of 'AK-K64G'. Such as following instructions above OR in 
+[AK K64G Demo Quick Start Guide](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide#ngee-arctic-ak-k64g-simulation-example) OR above.
 
 AND, The outputs are in docker volume named ```elmoutput```. NOTE: you can name whatever volume you'd like.
 
 ## **STEP 1. Download** Docker image of 'fasst_simulation_tools'
 Open terminal, and type the following:
 ```
-docker pull fasstsimulation/fasst_simulation_tools:fasst_jupterlab_3.3.2
+docker pull fmyuan2021/fasst_simulation_tools:latest
 ```
 
 
@@ -161,7 +159,7 @@ docker pull fasstsimulation/fasst_simulation_tools:fasst_jupterlab_3.3.2
 
 **In Terminal**, type the following command:
 ```
-docker run -t -i -v elmoutput:/home/jovyan/output/ -v elmwork:/home/jovyan/work/ -p 8888:8888 fasstsimulation/fasst_simulation_tools:fasst_jupyterlab_3.3.2
+docker run -t -i -v elmoutput:/home/jovyan/output/ -v elmwork:/home/jovyan/work/ -p 8888:8888 fmyuan2021/fasst_simulation_tools:latest
 ```
 
 **if successful**, the following message will show in your terminal window,
