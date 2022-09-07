@@ -55,6 +55,12 @@ After your successful docker pulling of image, it will show in your `docker desk
 
 
 
+<br>
+<br>
+<br>
+
+
+
 # II. docker image pull from docker hub - ELM docker
 
 The docker image is called ```fasstsimulation/elm-builds```, with tag ```elm_v2-for-ngee```. So the full name is ```fasstsimulation/elm-builds:elm_v2-for-ngee```, which will be used as an example in this wiki.
@@ -63,6 +69,13 @@ The docker image is called ```fasstsimulation/elm-builds```, with tag ```elm_v2-
 docker pull fasstsimulation/elm-builds:elm_v2-for-ngee
 
 ```
+
+
+
+
+<br>
+<br>
+<br>
 
 
 
@@ -111,6 +124,11 @@ While model is running, you can brower data folders, in your Docker App.
 
 
 
+
+
+<br>
+<br>
+<br>
 
 
 
