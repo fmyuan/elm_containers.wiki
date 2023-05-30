@@ -27,7 +27,36 @@ docker buildx build --push -t yuanfornl/elm_containers2022:latest --no-cache --p
 # II. ELM Docker Usages
 
 ## docker pull
+```
+docker pull -t yuanfornl/elm_continers2022:latest
+```
+
+## (Optional) docker volumes
+Make TWO (2) docker spaces for model inputs/outputs. Look this step is OPTIONAL, but it's better for data organization.
+```
+docker volume create VolELM_inputs
+docker volume create VolELM_runs
+docker volume ls
+(this command will show just created 2 spaces within docker)
+```
+NOTE: It's only needed to download inputs into Docker Volumes ONCE. Unless you purposely delete VolELM_inputs from Docker, it will be there.
+
 
 ## docker run
+
+### Accessing docker and run ELM like in a linux system
+```
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest
+```
+
+### run ELM docker commands
+* Download inputs
+```
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
+```
+* Run ELM by implementing a bash script
+```
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
+```
 
 ## docker edit (save)
