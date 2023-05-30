@@ -69,4 +69,12 @@ docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/
 docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
-## docker edit (save)
+## ELM docker edits & save
+
+* `docker container ls`
+
+* `docker container commit`
+
+* `docker cp`
+
+* `docker push`
