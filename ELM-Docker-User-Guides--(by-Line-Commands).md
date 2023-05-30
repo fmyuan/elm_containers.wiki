@@ -56,7 +56,7 @@ docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/
 ```
 * Run ELM by implementing a bash script
 ```
-docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest /bin/sh -c 'cd /scripts/ && bash download_elm_singlesite_forcing_data.sh'
+docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest /bin/sh -c 'cd /scripts/ && bash OLMT_docker_example.sh'
 ```
 
 ## docker edit (save)
