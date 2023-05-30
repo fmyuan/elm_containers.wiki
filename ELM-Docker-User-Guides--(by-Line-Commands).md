@@ -44,10 +44,20 @@ NOTE: It's only needed to download inputs into Docker Volumes ONCE. Unless you p
 
 ## docker run
 
+The following command(s) will start an instance of pulled docker image, called `container`
+
 ### Accessing docker and run ELM like in a linux system
 ```
 docker run -t -i --hostname=docker --user=modeluser -v VolELM_inputs:/inputdata/ -v VolELM_runs:/output/ yuanfornl/elm_docker2022:latest
 ```
+
+NOTE: if open another linux terminal in your machine, and run the following command,
+```
+docker container ls
+```
+
+It will show current running container, with ID, IMAGE, STATUS, etc. info. That ID is very important for operative work with docker.
+
 
 ### run ELM docker commands
 * Download inputs
