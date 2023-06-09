@@ -2,9 +2,9 @@
 
 ## STEP 1. Create or copy a docker file for ELM Model.
 
-Here, as an example, git clone a repository, in which a few `Dockerfile` are well-tested.
+Here, as an example, git clone a repository, in which a few `Dockerfile`s are well-tested, and by default Docker engine will use 'Dockerfile' in current directory. 
 ```
-git clone https://github.com/fmyuan/elm_containers.git```
+git clone https://github.com/fmyuan/elm_containers.git
 
 cd ./elm_containers/docker/elm/elm_v2-for-ngee
 
@@ -21,7 +21,8 @@ docker buildx create --name multibuilder --use
 
 THEN, build the docker, as following:
 ```
-docker buildx build --push -t yuanfornl/elm_containers2022:latest --no-cache --platform linux/amd64 -f ./Dockerfile
+docker buildx build --push -t yuanfornl/elm_containers2022:latest --no-cache --platform linux/amd64 ./
+(Here, docker build will use default file 'Dockerfile')
 ```
 
 # II. ELM Docker Usages
