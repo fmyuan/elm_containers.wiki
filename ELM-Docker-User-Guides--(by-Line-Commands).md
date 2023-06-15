@@ -22,7 +22,8 @@ docker buildx create --name multibuilder --use
 THEN, build the docker, as following:
 ```
 docker buildx build --push -t yuanfornl/elm_containers2022:latest --no-cache --platform linux/amd64 ./
-(Here, docker build will use default file 'Dockerfile')
+(NOTE here, docker build will use default file 'Dockerfile' in current directory. And the full command is like: 
+docker buildx build --push -t yuanfornl/elm_containers2022:latest --no-cache --platform linux/amd64 -f ./Dockerfile . )
 ```
 
 # II. ELM Docker Usages
